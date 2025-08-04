@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Forecast</title>
+    <link rel="stylesheet" href="/styles/main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  </head>
+  <body>
+    <div class="card">
+      <form class="search" action="/submit" method="post">
+        <input
+          type="text"
+          name="city"
+          placeholder="Enter city name."
+          required
+        />
+        <button type="submit">
+          <img src="/images/search.png" alt="search image" />
+        </button>
+      </form>
+      <% if (weather) { %>
+      <div class="weather">
+        <img src="../images/<%= weather.icon %>" class="weather_icon"/>
+        <h1 class="temp"><%= weather.temp %>℃</h1>
+        <h2 class="city"><%= weather.city %></h2>
+        <div class="details">
+          <div class="col">
+            <img src="../images/humidity.png" />
+            <div>
+              <p class="humidity"><%= weather.humidity %>%</p>
+              <p>Humidity</p>
+            </div>
+          </div>
+          <div class="col">
+            <img src="../images/wind.png" />
+            <div>
+              <p class="wind"><%= weather.wind %> KMPH</p>
+              <p>Wind speed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <% } else if (error) { %>
+      <p style="color: red; text-align: center"><%= error %></p>
+      <% } else { %>
+      <p style="text-align: center">Enter a city to see the weather.</p>
+      <% } %>
+    </div>
+
+    <script src="../index.js"></script>
+  </body>
+</html>
