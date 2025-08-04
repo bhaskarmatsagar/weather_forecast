@@ -1,9 +1,13 @@
-body{
+body {
+    height: 100vh;
     background: beige;
     display: flex;
     align-items: center;
     justify-content: center;
+    margin: 0;
+    overflow: hidden;
 }
+
   
 .card{
     width: 90%;
